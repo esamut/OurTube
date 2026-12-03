@@ -1,0 +1,37 @@
+/* Hide recommended videos on the right */
+ytd-watch-flexy #related,
+ytd-watch-next-secondary-results-renderer {
+    display: none !important;
+}
+
+/* Hide end-screen video recommendations */
+.ytp-ce-element,
+.ytp-ce-video,
+.ytp-ce-playlist,
+.ytp-ce-channel {
+    display: none !important;
+}
+
+/* Hide recommendations after the video ends */
+.ytp-endscreen-content,
+.ytp-videowall-still {
+    display: none !important;
+}
+
+/* Hide the "Up next" autoplay overlay */
+.ytp-autonav-endscreen {
+    display: none !important;
+}
+
+/* Hide the three-video recommendation grid */
+.ytp-fullscreen-grid,
+.ytp-suggestion-set,
+.ytp-autonav-endscreen-upnext-container,
+.html5-endscreen {
+    display: none !important;
+}
+
+/* Keep playback controls visible after video ends */
+.html5-video-player.ended-mode .ytp-chrome-bottom {
+    opacity: 1 !important;
+}

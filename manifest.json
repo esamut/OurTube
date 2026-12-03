@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "OurTube",
+  "version": "0.8",
+  "description": "Cuts out algorithmic features from YouTube.",
+  "icons": {
+    "128": "icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "css": ["styles.css"],
+      "run_at": "document_start"
+    }
+  ]
+}

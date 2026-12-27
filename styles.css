@@ -35,3 +35,33 @@ ytd-watch-next-secondary-results-renderer {
 .html5-video-player.ended-mode .ytp-chrome-bottom {
     opacity: 1 !important;
 }
+
+/* Hide Shorts */
+ytd-reel-shelf-renderer,
+ytd-reel-item-renderer,
+yt-shorts-lockup-view-model,
+yt-shorts-lockup-view-model-v2 {
+  display: none !important;
+}
+
+/* Hide Shorts shelves */
+grid-shelf-view-model:has(a[href^="/shorts/"]),
+ytd-shelf-renderer:has(a[href^="/shorts/"]),
+ytd-reel-shelf-renderer,
+ytd-rich-shelf-renderer[is-shorts] {
+  display: none !important;
+}
+
+/* Keep the viewport scrollbar track in place even when filtering temporarily
+   leaves a search page shorter than the viewport. Don't affect watch pages. */
+html:has(ytd-search:not([hidden])) {
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
+}
+
+/* Hide new search cards before first paint; JS reveals only approved cards.
+   Keep this list in sync with config.selectors. */
+ytd-search :is(ytd-video-renderer, ytd-channel-renderer, ytd-playlist-renderer,
+  ytd-radio-renderer, yt-lockup-view-model):not([ourtube-filter-passed]) {
+  display: none !important;
+}
